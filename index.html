@@ -15,13 +15,27 @@
       box-sizing: border-box;
     }
 
+    :root {
+      --bg1: #220818;
+      --bg2: #4b1230;
+      --bg3: #7a1f4a;
+      --rose: #d6457a;
+      --deep-rose: #8e1f4f;
+      --soft-paper: #fffafb;
+      --paper-edge: #f8eef2;
+      --text-main: #5c4350;
+      --text-dark: #6f183d;
+      --text-mid: #8a2c52;
+      --text-soft: #7b5a67;
+    }
+
     body {
       font-family: 'Poppins', sans-serif;
       overflow: hidden;
       background:
         radial-gradient(circle at top, rgba(255, 192, 203, 0.18), transparent 30%),
         radial-gradient(circle at bottom, rgba(255, 160, 190, 0.10), transparent 35%),
-        linear-gradient(135deg, #220818 0%, #4b1230 45%, #7a1f4a 100%);
+        linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 45%, var(--bg3) 100%);
     }
 
     #canvas-container {
@@ -42,16 +56,16 @@
       top: 24px;
       left: 50%;
       transform: translateX(-50%);
-      color: rgba(255,255,255,0.95);
+      color: rgba(255,255,255,0.96);
       font-size: 16px;
       letter-spacing: 0.4px;
       text-align: center;
       text-shadow: 0 4px 18px rgba(0,0,0,0.45);
       font-family: 'Cormorant Garamond', serif;
-      width: min(90vw, 700px);
+      width: min(92vw, 720px);
     }
 
-    .qr-scanner {
+    .intro-wrap {
       position: absolute;
       top: 50%;
       left: 50%;
@@ -61,10 +75,9 @@
     }
 
     .heart-qr {
-      width: 280px;
-      height: 260px;
+      width: 290px;
+      height: 270px;
       position: relative;
-      cursor: pointer;
       filter: drop-shadow(0 30px 60px rgba(255, 70, 120, 0.35));
       animation: heartbeat 2.6s infinite ease-in-out;
       transform-style: preserve-3d;
@@ -72,7 +85,33 @@
 
     @keyframes heartbeat {
       0%, 100% { transform: scale(1) rotateX(4deg) rotateY(-4deg); }
-      50% { transform: scale(1.05) rotateX(0deg) rotateY(4deg); }
+      50% { transform: scale(1.045) rotateX(0deg) rotateY(4deg); }
+    }
+
+    .romantic-ring {
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 215, 225, 0.22);
+      animation: slowGlow 4s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes slowGlow {
+      0%,100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.08); opacity: 0.9; }
+    }
+
+    .heart-core-shadow {
+      position: absolute;
+      left: 50%;
+      bottom: -14px;
+      transform: translateX(-50%);
+      width: 185px;
+      height: 42px;
+      background: radial-gradient(circle, rgba(0,0,0,0.35), transparent 72%);
+      filter: blur(12px);
+      z-index: -1;
     }
 
     .heart-3d {
@@ -82,7 +121,7 @@
         radial-gradient(circle at 30% 25%, rgba(255,255,255,0.92), transparent 18%),
         radial-gradient(circle at 50% 40%, rgba(255,255,255,0.15), transparent 45%),
         linear-gradient(145deg, #ff7ca8 0%, #ff437f 35%, #c41758 70%, #7d0d35 100%);
-      clip-path: path('M140,240 C140,240 25,152 25,72 C25,32 58,10 95,10 C120,10 139,32 140,34 C141,32 160,10 185,10 C222,10 255,32 255,72 C255,152 140,240 140,240 Z');
+      clip-path: path('M145,248 C145,248 25,156 25,74 C25,32 59,10 98,10 C123,10 144,33 145,35 C146,33 167,10 192,10 C231,10 265,32 265,74 C265,156 145,248 145,248 Z');
       border-radius: 18px;
       box-shadow:
         inset -14px -18px 25px rgba(0,0,0,0.28),
@@ -94,15 +133,15 @@
     }
 
     .heart-3d:hover {
-      transform: rotateX(4deg) rotateY(0deg) scale(1.05);
-      filter: brightness(1.06);
+      transform: rotateX(4deg) rotateY(0deg) scale(1.04);
+      filter: brightness(1.05);
     }
 
     .heart-3d::before {
       content: "";
       position: absolute;
       inset: 15px 18px 40px 18px;
-      clip-path: path('M118,192 C118,192 36,132 36,73 C36,42 60,23 88,23 C106,23 117,38 118,39 C119,38 130,23 148,23 C176,23 200,42 200,73 C200,132 118,192 118,192 Z');
+      clip-path: path('M122,198 C122,198 37,136 37,74 C37,42 61,23 90,23 C108,23 121,39 122,40 C123,39 136,23 154,23 C183,23 207,42 207,74 C207,136 122,198 122,198 Z');
       background: linear-gradient(180deg, rgba(255,255,255,0.20), rgba(255,255,255,0.02));
       opacity: 0.9;
       filter: blur(1px);
@@ -147,24 +186,12 @@
       }
     }
 
-    .heart-core-shadow {
-      position: absolute;
-      left: 50%;
-      bottom: -14px;
-      transform: translateX(-50%);
-      width: 180px;
-      height: 40px;
-      background: radial-gradient(circle, rgba(0,0,0,0.35), transparent 72%);
-      filter: blur(12px);
-      z-index: -1;
-    }
-
     .qr-pocket {
       position: absolute;
       top: 52%;
       left: 50%;
-      width: 122px;
-      height: 122px;
+      width: 126px;
+      height: 126px;
       transform: translate(-50%, -42%);
       background: linear-gradient(145deg, rgba(255,255,255,0.96), rgba(250,245,247,0.92));
       border-radius: 18px;
@@ -182,11 +209,14 @@
     }
 
     .real-qr {
-      width: 92px;
-      height: 92px;
+      width: 100px;
+      height: 100px;
       object-fit: cover;
-      border-radius: 10px;
+      background: white;
+      padding: 4px;
+      border-radius: 12px;
       box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+      display: block;
     }
 
     .scan-line {
@@ -220,27 +250,12 @@
       font-family: 'Cormorant Garamond', serif;
       letter-spacing: 0.6px;
       text-align: center;
-      width: 320px;
+      width: 330px;
     }
 
-    .romantic-ring {
-      position: absolute;
-      inset: -18px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 215, 225, 0.22);
-      animation: slowGlow 4s infinite ease-in-out;
-      pointer-events: none;
-    }
-
-    @keyframes slowGlow {
-      0%,100% { transform: scale(1); opacity: 0.4; }
-      50% { transform: scale(1.08); opacity: 0.9; }
-    }
-
-    /* candle */
     .candle-stage {
       position: absolute;
-      top: calc(50% - 205px);
+      top: calc(50% - 210px);
       left: 50%;
       transform: translateX(-50%);
       width: 120px;
@@ -262,7 +277,7 @@
 
     .candle-label {
       position: absolute;
-      bottom: -30px;
+      bottom: -32px;
       color: rgba(255,255,255,0.96);
       font-family: 'Cormorant Garamond', serif;
       font-size: 18px;
@@ -280,6 +295,8 @@
         inset 0 0 8px rgba(255,255,255,0.8),
         0 6px 14px rgba(0,0,0,0.2);
       border: 1px solid rgba(255,255,255,0.65);
+      cursor: pointer;
+      pointer-events: auto;
     }
 
     .candle::before {
@@ -292,6 +309,24 @@
       height: 10px;
       border-radius: 4px;
       background: #32231d;
+    }
+
+    .glow {
+      position: absolute;
+      top: -36px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      width: 52px;
+      height: 52px;
+      background: radial-gradient(circle, rgba(255,210,90,0.4), rgba(255,140,0,0.15), transparent 70%);
+      border-radius: 50%;
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+
+    .glow.lit {
+      transform: translateX(-50%) scale(1);
+      opacity: 1;
     }
 
     .flame {
@@ -324,24 +359,6 @@
     @keyframes flicker {
       0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
       100% { transform: translateX(-50%) scale(1.08) rotate(2deg); }
-    }
-
-    .glow {
-      position: absolute;
-      top: -36px;
-      left: 50%;
-      transform: translateX(-50%) scale(0);
-      width: 52px;
-      height: 52px;
-      background: radial-gradient(circle, rgba(255,210,90,0.4), rgba(255,140,0,0.15), transparent 70%);
-      border-radius: 50%;
-      opacity: 0;
-      transition: all 0.4s ease;
-    }
-
-    .glow.lit {
-      transform: translateX(-50%) scale(1);
-      opacity: 1;
     }
 
     .smoke {
@@ -410,7 +427,6 @@
       transform: translateY(-2px);
     }
 
-    /* book */
     .book-container {
       position: absolute;
       top: 50%;
@@ -441,7 +457,7 @@
       width: 100%;
       height: 100%;
       background:
-        linear-gradient(to right, #f8eef2 0%, #fffafb 6%, #fffdfd 55%, #f8edf1 100%);
+        linear-gradient(to right, var(--paper-edge) 0%, var(--soft-paper) 6%, #fffdfd 55%, #f8edf1 100%);
       border-radius: 0 18px 18px 0;
       box-shadow:
         inset 0 0 32px rgba(0,0,0,0.08),
@@ -505,7 +521,7 @@
     .title-text {
       font-family: 'Great Vibes', cursive;
       font-size: 58px;
-      color: #8e1f4f;
+      color: var(--text-dark);
       margin-bottom: 12px;
       text-shadow: 2px 4px 10px rgba(0,0,0,0.08);
       line-height: 1.1;
@@ -514,15 +530,23 @@
     .sub-title {
       font-family: 'Cormorant Garamond', serif;
       font-size: 30px;
-      color: #c0396b;
+      color: var(--text-mid);
       margin-top: 14px;
       font-weight: 600;
       letter-spacing: 0.5px;
     }
 
+    .cover-note {
+      color: var(--text-soft);
+      margin-top: 25px;
+      font-size: 14px;
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.5px;
+    }
+
     .message-text {
       font-size: 18px;
-      color: #5c4350;
+      color: var(--text-main);
       line-height: 1.9;
       max-width: 300px;
       font-family: 'Cormorant Garamond', serif;
@@ -589,10 +613,6 @@
       100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
     }
 
-    .hidden {
-      display: none !important;
-    }
-
     .page-number {
       position: absolute;
       bottom: 18px;
@@ -613,12 +633,8 @@
       50% { transform: scale(1.16); }
     }
 
-    .cover-note {
-      color: #9a7383;
-      margin-top: 25px;
-      font-size: 14px;
-      font-family: 'Cormorant Garamond', serif;
-      letter-spacing: 0.5px;
+    .hidden {
+      display: none !important;
     }
 
     @media (max-width: 520px) {
@@ -637,8 +653,18 @@
       }
 
       .heart-qr {
-        width: 230px;
+        width: 235px;
         height: 220px;
+      }
+
+      .qr-pocket {
+        width: 112px;
+        height: 112px;
+      }
+
+      .real-qr {
+        width: 90px;
+        height: 90px;
       }
 
       .candle-stage {
@@ -660,8 +686,7 @@
       ❤️ Light the candle, then blow it out to open your birthday surprise ❤️
     </div>
 
-    <div class="qr-scanner" id="qrScanner">
-      <!-- candle interaction -->
+    <div class="intro-wrap" id="introWrap">
       <div class="candle-stage" id="candleStage">
         <div class="candle" onclick="lightCandle()">
           <div class="glow" id="glow"></div>
@@ -685,12 +710,11 @@
         </div>
 
         <div class="qr-pocket">
-          <!-- replace qr-real.png with your real QR image -->
           <img
             class="real-qr"
             id="realQr"
-            src="qr-real.png"
-            alt="QR Code"
+            src="./qr-real.png.jpeg"
+            alt="Photo inside heart"
           />
           <div class="scan-line"></div>
         </div>
@@ -700,7 +724,7 @@
     </div>
 
     <div class="book-container" id="bookContainer">
-      <div class="book" id="book">
+      <div class="book">
         <div class="page" id="page1">
           <div class="page-content">
             <div class="emoji-float" style="top: 10%; left: 10%; animation-delay: 0s;">🌹</div>
@@ -791,17 +815,16 @@
       </div>
     </div>
 
-    <!-- soft audio -->
     <audio id="pageTurnSound" preload="auto">
-      <source src="page-turn.mp3" type="audio/mpeg">
+      <source src="./page-turn.mp3" type="audio/mpeg">
     </audio>
 
     <audio id="candleBlowSound" preload="auto">
-      <source src="blow.mp3" type="audio/mpeg">
+      <source src="./blow.mp3" type="audio/mpeg">
     </audio>
 
     <audio id="sparkleSound" preload="auto">
-      <source src="soft-chime.mp3" type="audio/mpeg">
+      <source src="./soft-chime.mp3" type="audio/mpeg">
     </audio>
   </div>
 
@@ -927,15 +950,15 @@
     }
 
     function unlockCard() {
-      const qrScanner = document.getElementById('qrScanner');
+      const introWrap = document.getElementById('introWrap');
       const bookContainer = document.getElementById('bookContainer');
       const instruction = document.getElementById('instruction');
 
-      qrScanner.style.transform = 'translate(-50%, -50%) scale(0) rotate(18deg)';
-      qrScanner.style.opacity = '0';
+      introWrap.style.transform = 'translate(-50%, -50%) scale(0) rotate(18deg)';
+      introWrap.style.opacity = '0';
 
       setTimeout(() => {
-        qrScanner.classList.add('hidden');
+        introWrap.classList.add('hidden');
         bookContainer.classList.add('active');
         instruction.textContent = 'Use the buttons below to turn the pages ❤️';
         createConfetti();
@@ -992,6 +1015,21 @@
       }
     }
 
+    function addSparkles() {
+      setInterval(() => {
+        const heart = document.querySelector('.heart-qr');
+        if (heart && !heart.classList.contains('hidden')) {
+          const sparkle = document.createElement('div');
+          sparkle.className = 'sparkle';
+          sparkle.style.left = Math.random() * 100 + '%';
+          sparkle.style.top = Math.random() * 100 + '%';
+          sparkle.style.animationDelay = Math.random() * 1.2 + 's';
+          heart.appendChild(sparkle);
+          setTimeout(() => sparkle.remove(), 2800);
+        }
+      }, 420);
+    }
+
     window.addEventListener('resize', () => {
       if (camera && renderer) {
         camera.aspect = window.innerWidth / window.innerHeight;
@@ -1000,20 +1038,16 @@
       }
     });
 
-    initThree();
+    window.addEventListener('load', () => {
+      const photo = document.getElementById('realQr');
+      photo.addEventListener('error', () => {
+        console.warn('Image not found: ./qr-real.png.jpeg');
+        document.getElementById('scanText').textContent = 'Image not found — keep the file next to this HTML 💔';
+      });
+    });
 
-    setInterval(() => {
-      const qr = document.querySelector('.heart-qr');
-      if (qr && !qr.classList.contains('hidden')) {
-        const sparkle = document.createElement('div');
-        sparkle.className = 'sparkle';
-        sparkle.style.left = Math.random() * 100 + '%';
-        sparkle.style.top = Math.random() * 100 + '%';
-        sparkle.style.animationDelay = Math.random() * 1.2 + 's';
-        qr.appendChild(sparkle);
-        setTimeout(() => sparkle.remove(), 2800);
-      }
-    }, 420);
+    initThree();
+    addSparkles();
   </script>
 </body>
 </html>
